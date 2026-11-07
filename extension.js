@@ -11,6 +11,50 @@ const MAX_PROFILES = 5;
 const DEFAULT_MODELS = [
   // Gemini Models Pool
   {
+    name: "Gemini 4 Argon (High)",
+    shortName: "Gemini 4 Argon (High)",
+    badge: "High",
+    effort: "High",
+    pool: "gemini",
+    status: "available",
+    unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Argon (Medium)",
+    shortName: "Gemini 4 Argon (Medium)",
+    badge: "Medium",
+    effort: "Medium",
+    pool: "gemini",
+    status: "available",
+    unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Argon (Low)",
+    shortName: "Gemini 4 Argon (Low)",
+    badge: "Low",
+    effort: "Low",
+    pool: "gemini",
+    status: "available",
+    unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Carbon",
+    shortName: "Gemini 4 Carbon",
+    badge: "Upcoming Preview",
+    effort: "Preview",
+    pool: "gemini",
+    status: "unavailable",
+    unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+  {
     name: "Gemini 3.8 Flash (High)",
     shortName: "Gemini 3.8 Flash (High)",
     badge: "High",
@@ -35,17 +79,6 @@ const DEFAULT_MODELS = [
     effort: "Low",
     pool: "gemini",
     status: "available",
-    isCurrentLineup: true
-  },
-  {
-    name: "Gemini 4 Argon",
-    shortName: "Gemini 4 Argon",
-    badge: "Fast",
-    effort: "Fast",
-    pool: "gemini",
-    status: "available",
-    unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
-    requiredTier: "ultra_or_paid_pro",
     isCurrentLineup: true
   },
 
@@ -243,7 +276,60 @@ function classifyModel(modelName) {
   const lower = cleanName.toLowerCase();
 
   // 1. Google Antigravity Official Active Lineup Canonical Mapping
+  if (lower.includes("carbon")) {
+    return {
+      name: "Gemini 4 Carbon",
+      shortName: "Gemini 4 Carbon",
+      badge: "Upcoming Preview",
+      effort: "Preview",
+      pool: "gemini",
+      status: "unavailable",
+      unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
+      requiredTier: "ultra_or_paid_pro",
+      isCurrentLineup: true
+    };
+  }
+
   if (lower.includes("argon")) {
+    if (lower.includes("medium")) {
+      return {
+        name: "Gemini 4 Argon (Medium)",
+        shortName: "Gemini 4 Argon (Medium)",
+        badge: "Medium",
+        effort: "Medium",
+        pool: "gemini",
+        status: "available",
+        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+        requiredTier: "ultra_or_paid_pro",
+        isCurrentLineup: true
+      };
+    }
+    if (lower.includes("low")) {
+      return {
+        name: "Gemini 4 Argon (Low)",
+        shortName: "Gemini 4 Argon (Low)",
+        badge: "Low",
+        effort: "Low",
+        pool: "gemini",
+        status: "available",
+        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+        requiredTier: "ultra_or_paid_pro",
+        isCurrentLineup: true
+      };
+    }
+    if (lower.includes("high")) {
+      return {
+        name: "Gemini 4 Argon (High)",
+        shortName: "Gemini 4 Argon (High)",
+        badge: "High",
+        effort: "High",
+        pool: "gemini",
+        status: "available",
+        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
+        requiredTier: "ultra_or_paid_pro",
+        isCurrentLineup: true
+      };
+    }
     return {
       name: "Gemini 4 Argon",
       shortName: "Gemini 4 Argon",
@@ -389,8 +475,9 @@ function scheduleBinaryModelDiscovery(onNewModelsFound) {
     ];
 
     const patterns = [
-      /Gemini 3\.[0-9] (?:Flash|Pro)(?: \((?:High|Medium|Low)\))?/g,
-      /Gemini 3\.[0-9] Flash (?:Lite|Image)/g,
+      /Gemini [34]\.[0-9] (?:Flash|Pro)(?: \((?:High|Medium|Low)\))?/g,
+      /Gemini 4 (?:Argon|Carbon)(?: \((?:High|Medium|Low)\))?/g,
+      /Gemini [34]\.[0-9] Flash (?:Lite|Image|Omni)/g,
       /Claude (?:Sonnet|Opus) [0-9\.]+(?: \((?:Thinking)\))?/g,
       /GPT-OSS [0-9]+B(?: \((?:Medium|High|Low)\))?/g
     ];
@@ -560,7 +647,18 @@ function detectActiveModel(fallback = "Gemini 3.8 Flash (High)") {
 
         if (hex) {
           const str = Buffer.from(hex, "hex").toString("utf8");
-          if (str.includes("gemini-3.8-flash")) return "Gemini 3.8 Flash (High)";
+          if (str.includes("gemini-4-carbon")) return "Gemini 4 Carbon";
+          if (str.includes("gemini-4-argon")) {
+            if (str.includes("high")) return "Gemini 4 Argon (High)";
+            if (str.includes("low")) return "Gemini 4 Argon (Low)";
+            if (str.includes("medium")) return "Gemini 4 Argon (Medium)";
+            return "Gemini 4 Argon";
+          }
+          if (str.includes("gemini-3.8-flash")) {
+            if (str.includes("medium")) return "Gemini 3.8 Flash (Medium)";
+            if (str.includes("low")) return "Gemini 3.8 Flash (Low)";
+            return "Gemini 3.8 Flash (High)";
+          }
           if (str.includes("gemini-3.7-flash")) return "Gemini 3.7 Flash (High)";
           if (str.includes("gemini-3.6-flash")) return "Gemini 3.6 Flash (High)";
           if (str.includes("gemini-3.5-flash")) return "Gemini 3.5 Flash (High)";
@@ -847,6 +945,7 @@ function isModelAvailableForSlot(modelObj, tierInfo) {
   const mName = (modelObj.name || "").toLowerCase();
   const mShort = (modelObj.shortName || "").toLowerCase();
   const isArgon = mName.includes("argon") || mShort.includes("argon");
+  const isCarbon = mName.includes("carbon") || mShort.includes("carbon");
 
   // Check if account has Pro or higher / Ultra / Paid subscription:
   const isPaidSubscriber = Boolean(
@@ -873,6 +972,29 @@ function isModelAvailableForSlot(modelObj, tierInfo) {
     })
   );
 
+  // Gemini 4 Carbon: Google DeepMind cybersecurity and long-horizon engineering agent model (Fairwind preview)
+  if (isCarbon) {
+    const hasCarbonAccess = Boolean(
+      isExplicitlyEnabled ||
+      (tierInfo && (tierInfo.tierId === "g1-ultra-tier" || tierInfo.tierId === "enterprise"))
+    );
+
+    if (hasCarbonAccess) {
+      return {
+        available: true,
+        isUnavailable: false,
+        badge: modelObj.badge || "Preview",
+        reason: ""
+      };
+    }
+    return {
+      available: false,
+      isUnavailable: true,
+      badge: "Upcoming Preview",
+      reason: modelObj.unavailableReason || "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview."
+    };
+  }
+
   // Gemini 4 Argon: Only available if explicitly granted in detected models or on Ultra tier.
   // Standard Pro accounts without Argon granted by Google still show as Unavailable ℹ️.
   if (isArgon) {
@@ -885,7 +1007,7 @@ function isModelAvailableForSlot(modelObj, tierInfo) {
       return {
         available: true,
         isUnavailable: false,
-        badge: modelObj.badge || "Fast",
+        badge: modelObj.badge || "High",
         reason: ""
       };
     }
@@ -914,6 +1036,9 @@ function isModelAvailableForSlot(modelObj, tierInfo) {
 
   // Known Pro/Ultra exclusive indicators
   const isProExclusive = (
+    mName.includes("4.") ||
+    mName.includes("argon") ||
+    mName.includes("carbon") ||
     mName.includes("3.8") ||
     mName.includes("3.7") ||
     mName.includes("3.6") ||
@@ -1373,7 +1498,13 @@ class AutoUsageTracker {
                     friendly = "Gemini 3.8 Flash (High)";
                   }
                 }
-                else if (rawModel.includes("gemini-4-argon") || rawModel.includes("argon")) friendly = "Gemini 4 Argon";
+                else if (rawModel.includes("gemini-4-carbon") || rawModel.includes("carbon")) friendly = "Gemini 4 Carbon";
+                else if (rawModel.includes("gemini-4-argon") || rawModel.includes("argon")) {
+                  if (rawModel.includes("high")) friendly = "Gemini 4 Argon (High)";
+                  else if (rawModel.includes("low")) friendly = "Gemini 4 Argon (Low)";
+                  else if (rawModel.includes("medium")) friendly = "Gemini 4 Argon (Medium)";
+                  else friendly = "Gemini 4 Argon";
+                }
                 else if (rawModel.includes("gemini-3.7-flash")) friendly = "Gemini 3.7 Flash (High)";
                 else if (rawModel.includes("gemini-3.6-flash")) friendly = "Gemini 3.6 Flash (High)";
                 else if (rawModel.includes("gemini-3.5-flash")) friendly = "Gemini 3.5 Flash (High)";
@@ -1690,7 +1821,12 @@ class AntigravityModelTreeItem extends vscode.TreeItem {
     const isCurrentModel = isActive && (
       modelObj.name.toLowerCase() === activeModel.toLowerCase() ||
       activeModel.toLowerCase() === modelObj.shortName.toLowerCase() ||
-      (modelObj.name.includes("(High)") && (activeModel.toLowerCase() === "gemini 3.8 flash" || activeModel.toLowerCase() === "gemini 3.8"))
+      (modelObj.name.includes("(High)") && (
+        activeModel.toLowerCase() === "gemini 3.8 flash" ||
+        activeModel.toLowerCase() === "gemini 3.8" ||
+        activeModel.toLowerCase() === "gemini 4 argon" ||
+        activeModel.toLowerCase() === "gemini 4"
+      ))
     );
     super(modelObj.name, vscode.TreeItemCollapsibleState.None);
 
@@ -1710,7 +1846,7 @@ class AntigravityModelTreeItem extends vscode.TreeItem {
       this.contextValue = "unavailableModelItem";
       this.description = availability.badge || "Unavailable ℹ️";
       this.iconPath = new vscode.ThemeIcon("circle-slash", new vscode.ThemeColor("disabledForeground"));
-      const noticeText = availability.reason || modelObj.unavailableReason || "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.";
+      const noticeText = availability.reason || modelObj.unavailableReason || "This model is currently unavailable for generation in Google Antigravity.";
       this.tooltip = `Model: ${modelObj.name}\nStatus: ${availability.badge || "Unavailable ℹ️"}\nNotice: ${noticeText}`;
       this.command = {
         command: "antigravityProfilePilot.showModelTierInfo",
@@ -2226,14 +2362,14 @@ function activate(context) {
       });
 
       if (modelObj && availability.isUnavailable) {
-        const noticeText = availability.reason || modelObj.unavailableReason || "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.";
+        const noticeText = availability.reason || modelObj.unavailableReason || "This model is currently unavailable for generation in Google Antigravity.";
         const detailMsg =
           `ℹ️ Model Availability Notice:\n\n` +
           `• Model: ${modelName}\n` +
           `• Status: Unavailable ℹ️\n` +
           `• Notice: ${noticeText}\n\n` +
           `Your active account (${activeSlot && activeSlot.name ? activeSlot.name : "Slot " + activeSlotNum}) is currently on ${tierInfo.tierName}.\n` +
-          `Google restricts Gemini 4 Argon to Ultra plan subscribers and select paid Pro accounts with preview access.`;
+          `${noticeText}`;
 
         const choice = await vscode.window.showInformationMessage(
           noticeText,
@@ -2259,7 +2395,7 @@ function activate(context) {
           `• Selected Slot: Slot ${slotData ? slotData.slot : activeSlotNum} (${slotData && slotData.name ? slotData.name : "Active Session"})\n` +
           `• Current Plan: ${tierInfo.tierName} (${tierInfo.tierBadge})\n\n` +
           `Free tier accounts only include Gemini 3.5 Flash, Gemini 3.1 Pro, and Claude 4.6 Thinking.\n` +
-          `Gemini 3.8 Flash, 3.7 Flash, and 3.6 Flash require a Google AI Pro, Ultra, or Third-Party Paid subscription.`;
+          `Gemini 4 models (Argon, Carbon) and Gemini 3.8/3.7/3.6 Flash require a Google AI Pro, Ultra, or Third-Party Paid subscription.`;
 
         const options = [];
         for (const ps of proSlots) {
@@ -2419,7 +2555,7 @@ function activate(context) {
         const avail = isModelAvailableForSlot(targetModelObj, activeTierInfo);
 
         if (targetModelObj && avail.isUnavailable) {
-          const noticeMsg = avail.reason || targetModelObj.unavailableReason || "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.";
+          const noticeMsg = avail.reason || targetModelObj.unavailableReason || "This model is currently unavailable for generation in Google Antigravity.";
           vscode.window.showInformationMessage(
             noticeMsg,
             { modal: true, detail: `Notice: ${noticeMsg}` }
@@ -2464,7 +2600,12 @@ function activate(context) {
         const isUnavailable = avail.isUnavailable;
         const isCurrent = m.name.toLowerCase() === current.toLowerCase() ||
           current.toLowerCase() === m.shortName.toLowerCase() ||
-          (m.name.includes("(High)") && (current.toLowerCase() === "gemini 3.8 flash" || current.toLowerCase() === "gemini 3.8"));
+          (m.name.includes("(High)") && (
+            current.toLowerCase() === "gemini 3.8 flash" ||
+            current.toLowerCase() === "gemini 3.8" ||
+            current.toLowerCase() === "gemini 4 argon" ||
+            current.toLowerCase() === "gemini 4"
+          ));
 
         let label = "";
         let description = "";
@@ -2492,7 +2633,7 @@ function activate(context) {
           label,
           description,
           detail: isUnavailable
-            ? (avail.reason || m.unavailableReason || "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.")
+            ? (avail.reason || m.unavailableReason || "This model is currently unavailable for generation in Google Antigravity.")
             : (!avail.available ? avail.reason : `${m.pool === "gemini" ? "Gemini Models Pool" : "Claude & GPT Pool"}`),
           model: m.name,
           available: avail.available,
@@ -2522,7 +2663,7 @@ function activate(context) {
         if (!input) return;
         selectedModel = input.trim();
       } else if (chosen.isUnavailable) {
-        const noticeMsg = (chosen.modelObj && (chosen.modelObj.unavailableReason || chosen.detail)) || "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.";
+        const noticeMsg = (chosen.modelObj && (chosen.modelObj.unavailableReason || chosen.detail)) || "This model is currently unavailable for generation in Google Antigravity.";
         vscode.window.showInformationMessage(
           noticeMsg,
           { modal: true, detail: `Notice: ${noticeMsg}` }

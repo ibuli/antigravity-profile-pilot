@@ -28,6 +28,8 @@ A smart, native, zero-dependency multi-account profile pilot and quota manager f
 - **Dynamic AI Model Catalog & Auto-Detection**:
   - Automatically discovers and tracks new models directly from Antigravity's unified state sync and language server binary without requiring explicit extension updates!
   - Preloaded with the latest Antigravity AI Model Suite:
+    - `Gemini 4 Argon (High / Medium / Low)` (Frontier Reasoning & Multi-Step Coding)
+    - `Gemini 4 Carbon` (Cybersecurity & Long-Horizon Engineering - Preview)
     - `Gemini 3.8 Flash (High / Medium / Low)` (Fast & Deep Reasoning)
     - `Gemini 3.7 Flash (High / Medium / Low)` (Fast)
     - `Gemini 3.6 Flash (High / Medium / Low)` (Fast)
