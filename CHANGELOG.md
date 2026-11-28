@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.4.0] - 2026-11-28
+
+### Added
+- **Gemini 4 Hydrogen & Neon Lineup**: Added full support for Antigravity v2.36.0's latest Gemini 4 models:
+  - `Gemini 4 Hydrogen` (`Orchestrator`, `XHigh`, `High`, `Medium`, `Low`)
+  - `Gemini 4 Neon` (`XHigh`, `High`, `Medium`, `Low`)
+  - `Gemini 4 Carbon` thinking tiers (`High`, `Medium`, `Low`)
+- **Server-Synced Usage Quotas**: Extracts real-time `remainingFraction` per model directly from Antigravity's `state.vscdb` (`antigravityUnifiedStateSync.userStatus` protobuf) and displays server-synced remaining percentages in the sidebar and usage drill-down modal.
+- **Active Model Placeholder & Metadata Mapping**: Added `MODEL_PLACEHOLDER_M526` (`Gemini 4 Hydrogen (Medium)`), `M319`, `M322`, `M35` mappings and unified `mapRawModelIdToFriendly` helper across active model detection and turn attribution.
+
+### Changed
+- Expanded `scheduleBinaryModelDiscovery` regexes to detect `Hydrogen`, `Neon`, `Argon`, `Carbon`, `(XHigh)`, `(Orchestrator)`, and `Claude 5.5` models from the `language_server` binary.
+- Updated `getSlotTierInfo` Pro-tier heuristic and `isModelAvailableForSlot` gating for Gemini 4 models.
+- Marked legacy `Gemini 3.8 Flash` entries with Nov 30, 2026 deprecation awareness and promoted `Claude Sonnet 5.5` / `Claude Opus 5.5` in the default catalog.
+
+---
+
 ## [3.3.7] - 2026-11-07
 
 ### Added

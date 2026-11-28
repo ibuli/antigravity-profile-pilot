@@ -7,9 +7,94 @@ const cp = require("child_process");
 const PROFILE_COLORS = ["#4A90E2", "#28A745", "#F39C12", "#8E44AD", "#E84393"];
 const MAX_PROFILES = 5;
 
-// Active Baseline Models Catalog for Google Antigravity (Current Lineup)
+// Active Baseline Models Catalog for Google Antigravity (v2.36.0 / Nov 2026 Lineup)
 const DEFAULT_MODELS = [
-  // Gemini Models Pool
+  // Gemini 4 Hydrogen (Daily Driver & Orchestrator)
+  {
+    name: "Gemini 4 Hydrogen (Orchestrator)",
+    shortName: "Gemini 4 Hydrogen (Orchestrator)",
+    badge: "Orchestrator",
+    effort: "Orchestrator",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Hydrogen (XHigh)",
+    shortName: "Gemini 4 Hydrogen (XHigh)",
+    badge: "XHigh",
+    effort: "XHigh",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Hydrogen (High)",
+    shortName: "Gemini 4 Hydrogen (High)",
+    badge: "High",
+    effort: "High",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Hydrogen (Medium)",
+    shortName: "Gemini 4 Hydrogen (Medium)",
+    badge: "Medium",
+    effort: "Medium",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Hydrogen (Low)",
+    shortName: "Gemini 4 Hydrogen (Low)",
+    badge: "Low",
+    effort: "Low",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+
+  // Gemini 4 Neon (Analytical & Production Coding)
+  {
+    name: "Gemini 4 Neon (XHigh)",
+    shortName: "Gemini 4 Neon (XHigh)",
+    badge: "XHigh",
+    effort: "XHigh",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Neon (High)",
+    shortName: "Gemini 4 Neon (High)",
+    badge: "High",
+    effort: "High",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Neon (Medium)",
+    shortName: "Gemini 4 Neon (Medium)",
+    badge: "Medium",
+    effort: "Medium",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Neon (Low)",
+    shortName: "Gemini 4 Neon (Low)",
+    badge: "Low",
+    effort: "Low",
+    pool: "gemini",
+    status: "available",
+    isCurrentLineup: true
+  },
+
+  // Gemini 4 Argon & Carbon (Frontier Long-Horizon & Cybersecurity)
   {
     name: "Gemini 4 Argon (High)",
     shortName: "Gemini 4 Argon (High)",
@@ -44,10 +129,10 @@ const DEFAULT_MODELS = [
     isCurrentLineup: true
   },
   {
-    name: "Gemini 4 Carbon",
-    shortName: "Gemini 4 Carbon",
+    name: "Gemini 4 Carbon (High)",
+    shortName: "Gemini 4 Carbon (High)",
     badge: "Upcoming Preview",
-    effort: "Preview",
+    effort: "High",
     pool: "gemini",
     status: "unavailable",
     unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
@@ -55,13 +140,37 @@ const DEFAULT_MODELS = [
     isCurrentLineup: true
   },
   {
+    name: "Gemini 4 Carbon (Medium)",
+    shortName: "Gemini 4 Carbon (Medium)",
+    badge: "Upcoming Preview",
+    effort: "Medium",
+    pool: "gemini",
+    status: "unavailable",
+    unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+  {
+    name: "Gemini 4 Carbon (Low)",
+    shortName: "Gemini 4 Carbon (Low)",
+    badge: "Upcoming Preview",
+    effort: "Low",
+    pool: "gemini",
+    status: "unavailable",
+    unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
+    requiredTier: "ultra_or_paid_pro",
+    isCurrentLineup: true
+  },
+
+  // Gemini 3.8 Flash (Legacy Deprecation Cutoff: Nov 30, 2026)
+  {
     name: "Gemini 3.8 Flash (High)",
     shortName: "Gemini 3.8 Flash (High)",
     badge: "High",
     effort: "High",
     pool: "gemini",
     status: "available",
-    isCurrentLineup: true
+    isCurrentLineup: false
   },
   {
     name: "Gemini 3.8 Flash (Medium)",
@@ -70,7 +179,7 @@ const DEFAULT_MODELS = [
     effort: "Medium",
     pool: "gemini",
     status: "available",
-    isCurrentLineup: true
+    isCurrentLineup: false
   },
   {
     name: "Gemini 3.8 Flash (Low)",
@@ -79,10 +188,34 @@ const DEFAULT_MODELS = [
     effort: "Low",
     pool: "gemini",
     status: "available",
-    isCurrentLineup: true
+    isCurrentLineup: false
   },
 
   // Claude & GPT Models Pool
+  {
+    name: "Claude Sonnet 5.5",
+    shortName: "Claude Sonnet 5.5",
+    badge: "Notice ℹ️",
+    tagTitle: "Notice",
+    tagDescription: "Prompts and outputs are processed subject to partner availability and terms.",
+    notice: "Notice ℹ️",
+    noticeText: "Prompts and outputs are processed subject to partner availability and terms.",
+    pool: "claude_gpt",
+    status: "available",
+    isCurrentLineup: true
+  },
+  {
+    name: "Claude Opus 5.5",
+    shortName: "Claude Opus 5.5",
+    badge: "Notice ℹ️",
+    tagTitle: "Notice",
+    tagDescription: "Prompts and outputs are processed subject to partner availability and terms.",
+    notice: "Notice ℹ️",
+    noticeText: "Prompts and outputs are processed subject to partner availability and terms.",
+    pool: "claude_gpt",
+    status: "available",
+    isCurrentLineup: true
+  },
   {
     name: "Claude Sonnet 4.6 (Thinking)",
     shortName: "Claude Sonnet 4.6",
@@ -267,80 +400,62 @@ function createEmptySlots(maxProfiles) {
   }));
 }
 
+function buildGemini4Variant(baseName, lower, extra = {}) {
+  let effort = extra.defaultEffort || "Fast";
+  if (lower.includes("orchestrator") || lower.includes("sonar")) effort = "Orchestrator";
+  else if (lower.includes("xhigh")) effort = "XHigh";
+  else if (lower.includes("high")) effort = "High";
+  else if (lower.includes("medium")) effort = "Medium";
+  else if (lower.includes("low")) effort = "Low";
+
+  const hasSuffix = ["Orchestrator", "XHigh", "High", "Medium", "Low"].includes(effort);
+  const fullName = hasSuffix ? `${baseName} (${effort})` : baseName;
+  return {
+    name: fullName,
+    shortName: fullName,
+    badge: extra.badge || effort,
+    effort,
+    pool: "gemini",
+    status: extra.status || "available",
+    ...(extra.unavailableReason ? { unavailableReason: extra.unavailableReason } : {}),
+    ...(extra.requiredTier ? { requiredTier: extra.requiredTier } : {}),
+    isCurrentLineup: true
+  };
+}
+
 // Model Classification Helper
 function classifyModel(modelName) {
   if (!modelName || typeof modelName !== "string") {
-    return { name: "Gemini 3.8 Flash (High)", shortName: "Gemini 3.8 Flash", badge: "High", effort: "High", pool: "gemini", status: "available", isCurrentLineup: true };
+    return { name: "Gemini 4 Hydrogen (Medium)", shortName: "Gemini 4 Hydrogen (Medium)", badge: "Medium", effort: "Medium", pool: "gemini", status: "available", isCurrentLineup: true };
   }
   const cleanName = modelName.trim();
   const lower = cleanName.toLowerCase();
 
   // 1. Google Antigravity Official Active Lineup Canonical Mapping
+  if (lower.includes("hydrogen")) {
+    return buildGemini4Variant("Gemini 4 Hydrogen", lower, { defaultEffort: "Medium" });
+  }
+
+  if (lower.includes("neon")) {
+    return buildGemini4Variant("Gemini 4 Neon", lower, { defaultEffort: "High" });
+  }
+
   if (lower.includes("carbon")) {
-    return {
-      name: "Gemini 4 Carbon",
-      shortName: "Gemini 4 Carbon",
+    return buildGemini4Variant("Gemini 4 Carbon", lower, {
+      defaultEffort: "Preview",
       badge: "Upcoming Preview",
-      effort: "Preview",
-      pool: "gemini",
       status: "unavailable",
       unavailableReason: "Gemini 4 Carbon is Google DeepMind's cybersecurity and long-horizon engineering agent model, currently rolling out via the Fairwind Program and limited preview.",
-      requiredTier: "ultra_or_paid_pro",
-      isCurrentLineup: true
-    };
+      requiredTier: "ultra_or_paid_pro"
+    });
   }
 
   if (lower.includes("argon")) {
-    if (lower.includes("medium")) {
-      return {
-        name: "Gemini 4 Argon (Medium)",
-        shortName: "Gemini 4 Argon (Medium)",
-        badge: "Medium",
-        effort: "Medium",
-        pool: "gemini",
-        status: "available",
-        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
-        requiredTier: "ultra_or_paid_pro",
-        isCurrentLineup: true
-      };
-    }
-    if (lower.includes("low")) {
-      return {
-        name: "Gemini 4 Argon (Low)",
-        shortName: "Gemini 4 Argon (Low)",
-        badge: "Low",
-        effort: "Low",
-        pool: "gemini",
-        status: "available",
-        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
-        requiredTier: "ultra_or_paid_pro",
-        isCurrentLineup: true
-      };
-    }
-    if (lower.includes("high")) {
-      return {
-        name: "Gemini 4 Argon (High)",
-        shortName: "Gemini 4 Argon (High)",
-        badge: "High",
-        effort: "High",
-        pool: "gemini",
-        status: "available",
-        unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
-        requiredTier: "ultra_or_paid_pro",
-        isCurrentLineup: true
-      };
-    }
-    return {
-      name: "Gemini 4 Argon",
-      shortName: "Gemini 4 Argon",
-      badge: "Fast",
-      effort: "Fast",
-      pool: "gemini",
-      status: "available",
+    return buildGemini4Variant("Gemini 4 Argon", lower, {
+      defaultEffort: "Fast",
       unavailableReason: "Gemini 4 Argon is currently available to Ultra and paid Pro plan subscribers.",
-      requiredTier: "ultra_or_paid_pro",
-      isCurrentLineup: true
-    };
+      requiredTier: "ultra_or_paid_pro"
+    });
   }
 
   if (lower.includes("3.8") && lower.includes("flash")) {
@@ -476,8 +591,8 @@ function scheduleBinaryModelDiscovery(onNewModelsFound) {
 
     const patterns = [
       /Gemini [34]\.[0-9] (?:Flash|Pro)(?: \((?:High|Medium|Low)\))?/g,
-      /Gemini 4 (?:Argon|Carbon)(?: \((?:High|Medium|Low)\))?/g,
-      /Gemini [34]\.[0-9] Flash (?:Lite|Image|Omni)/g,
+      /Gemini 4 (?:Hydrogen|Neon|Argon|Carbon)(?: \((?:Orchestrator|XHigh|High|Medium|Low)\))?/g,
+      /Gemini [34](?:\.[0-9])? (?:Flash|Pro) (?:Lite|Image|Omni)/g,
       /Claude (?:Sonnet|Opus) [0-9\.]+(?: \((?:Thinking)\))?/g,
       /GPT-OSS [0-9]+B(?: \((?:Medium|High|Low)\))?/g
     ];
@@ -609,8 +724,62 @@ function getDynamicModelCatalog(uiCallback) {
   return cachedDynamicModels;
 }
 
+const MODEL_PLACEHOLDER_MAP = {
+  MODEL_PLACEHOLDER_M526: "Gemini 4 Hydrogen (Medium)",
+  MODEL_PLACEHOLDER_M318: "Gemini 3.8 Flash (High)",
+  MODEL_PLACEHOLDER_M319: "Gemini 3.8 Flash (Medium)",
+  MODEL_PLACEHOLDER_M322: "Gemini 3.8 Flash (Low)",
+  MODEL_PLACEHOLDER_M35: "Claude Sonnet 4.6 (Thinking)"
+};
+
+/** Maps a raw model identifier or conversation metadata snippet to a canonical friendly model name. */
+function mapRawModelIdToFriendly(rawText, fallback = null) {
+  if (!rawText || typeof rawText !== "string") return fallback;
+  const str = rawText.toLowerCase();
+  if (str.includes("gemini-4-hydrogen") || (str.includes("hydrogen") && str.includes("gemini"))) {
+    if (str.includes("sonar") || str.includes("orchestrator")) return "Gemini 4 Hydrogen (Orchestrator)";
+    if (str.includes("xhigh")) return "Gemini 4 Hydrogen (XHigh)";
+    if (str.includes("high")) return "Gemini 4 Hydrogen (High)";
+    if (str.includes("low")) return "Gemini 4 Hydrogen (Low)";
+    return "Gemini 4 Hydrogen (Medium)";
+  }
+  if (str.includes("gemini-4-neon") || (str.includes("neon") && str.includes("gemini"))) {
+    if (str.includes("xhigh")) return "Gemini 4 Neon (XHigh)";
+    if (str.includes("low")) return "Gemini 4 Neon (Low)";
+    if (str.includes("medium")) return "Gemini 4 Neon (Medium)";
+    return "Gemini 4 Neon (High)";
+  }
+  if (str.includes("gemini-4-carbon") || (str.includes("carbon") && str.includes("gemini"))) {
+    if (str.includes("high")) return "Gemini 4 Carbon (High)";
+    if (str.includes("medium")) return "Gemini 4 Carbon (Medium)";
+    if (str.includes("low")) return "Gemini 4 Carbon (Low)";
+    return "Gemini 4 Carbon";
+  }
+  if (str.includes("gemini-4-argon") || (str.includes("argon") && str.includes("gemini"))) {
+    if (str.includes("high")) return "Gemini 4 Argon (High)";
+    if (str.includes("low")) return "Gemini 4 Argon (Low)";
+    if (str.includes("medium")) return "Gemini 4 Argon (Medium)";
+    return "Gemini 4 Argon";
+  }
+  if (str.includes("gemini-3.8-flash")) {
+    if (str.includes("medium")) return "Gemini 3.8 Flash (Medium)";
+    if (str.includes("low")) return "Gemini 3.8 Flash (Low)";
+    return "Gemini 3.8 Flash (High)";
+  }
+  if (str.includes("gemini-3.7-flash")) return "Gemini 3.7 Flash (High)";
+  if (str.includes("gemini-3.6-flash")) return "Gemini 3.6 Flash (High)";
+  if (str.includes("gemini-3.5-flash")) return "Gemini 3.5 Flash (High)";
+  if (str.includes("gemini-3.1-pro")) return "Gemini 3.1 Pro (High)";
+  if (str.includes("claude-sonnet-5")) return "Claude Sonnet 5.5";
+  if (str.includes("claude-opus-5")) return "Claude Opus 5.5";
+  if (str.includes("claude-sonnet-4.6") || str.includes("claude-sonnet")) return "Claude Sonnet 4.6 (Thinking)";
+  if (str.includes("claude-opus-4.6") || str.includes("claude-opus")) return "Claude Opus 4.6 (Thinking)";
+  if (str.includes("gpt-oss")) return "GPT-OSS 120B (Medium)";
+  return fallback;
+}
+
 // Auto-Detect Current Active Model in Antigravity
-function detectActiveModel(fallback = "Gemini 3.8 Flash (High)") {
+function detectActiveModel(fallback = "Gemini 4 Hydrogen (Medium)") {
   const home = os.homedir();
 
   // 1. Check antigravity_state.pbtxt
@@ -621,7 +790,7 @@ function detectActiveModel(fallback = "Gemini 3.8 Flash (High)") {
       const m = content.match(/last_selected_agent_model:\s*([A-Za-z0-9_]+)/);
       if (m) {
         const val = m[1];
-        if (val === "MODEL_PLACEHOLDER_M318") return "Gemini 3.8 Flash (High)";
+        if (MODEL_PLACEHOLDER_MAP[val]) return MODEL_PLACEHOLDER_MAP[val];
         if (val.startsWith("Gemini") || val.startsWith("Claude") || val.startsWith("GPT")) {
           return val;
         }
@@ -647,26 +816,8 @@ function detectActiveModel(fallback = "Gemini 3.8 Flash (High)") {
 
         if (hex) {
           const str = Buffer.from(hex, "hex").toString("utf8");
-          if (str.includes("gemini-4-carbon")) return "Gemini 4 Carbon";
-          if (str.includes("gemini-4-argon")) {
-            if (str.includes("high")) return "Gemini 4 Argon (High)";
-            if (str.includes("low")) return "Gemini 4 Argon (Low)";
-            if (str.includes("medium")) return "Gemini 4 Argon (Medium)";
-            return "Gemini 4 Argon";
-          }
-          if (str.includes("gemini-3.8-flash")) {
-            if (str.includes("medium")) return "Gemini 3.8 Flash (Medium)";
-            if (str.includes("low")) return "Gemini 3.8 Flash (Low)";
-            return "Gemini 3.8 Flash (High)";
-          }
-          if (str.includes("gemini-3.7-flash")) return "Gemini 3.7 Flash (High)";
-          if (str.includes("gemini-3.6-flash")) return "Gemini 3.6 Flash (High)";
-          if (str.includes("gemini-3.5-flash")) return "Gemini 3.5 Flash (High)";
-          if (str.includes("claude-sonnet-4.6")) return "Claude Sonnet 4.6 (Thinking)";
-          if (str.includes("claude-opus-4.6")) return "Claude Opus 4.6 (Thinking)";
-          if (str.includes("claude-sonnet-5")) return "Claude Sonnet 5.5";
-          if (str.includes("claude-opus-5")) return "Claude Opus 5.5";
-          if (str.includes("gpt-oss")) return "GPT-OSS 120B (Medium)";
+          const mapped = mapRawModelIdToFriendly(str, null);
+          if (mapped) return mapped;
         }
       }
     } catch (e) {}
@@ -900,10 +1051,30 @@ function getSlotTierInfo(slotData, isActive = false) {
     const rawModels = str.match(/(?:Gemini|Claude|GPT)[A-Za-z0-9\.\-\_\ \(\)]+/g) || [];
     const modelsFound = Array.from(new Set(rawModels));
 
-    // Dynamic heuristic: If account has access to Pro-grade models (Gemini 3.8/3.7/3.6 Flash, Claude 5.5, or 10+ models),
+    // Extract server-reported remainingFraction (0..1) per model from userStatus protobuf
+    const serverQuotas = {};
+    const quotaRe = /(Gemini|Claude|GPT)[A-Za-z0-9\.\-\_\ \(\)]{3,40}/g;
+    let qm;
+    while ((qm = quotaRe.exec(str)) !== null) {
+      const mLabel = qm[0].trim();
+      if (serverQuotas[mLabel] !== undefined) continue;
+      const start = qm.index + mLabel.length;
+      const slice = rawProto.subarray(start, Math.min(rawProto.length, start + 40));
+      for (let i = 0; i < slice.length - 4; i++) {
+        if ((slice[i] & 0x07) === 5 && slice[i] > 0 && slice[i] < 0x80) {
+          const f = slice.readFloatLE(i + 1);
+          if (f > 0 && f <= 1.0) {
+            serverQuotas[mLabel] = Math.round(f * 100);
+            break;
+          }
+        }
+      }
+    }
+
+    // Dynamic heuristic: If account has access to Pro-grade models (Gemini 4, 3.8/3.7/3.6 Flash, Claude 5.5, or 10+ models),
     // then it is a verified Paid / Third-Party partner tier even if not billed through personal Google One!
     if (!isProOrHigher) {
-      const hasProTierModels = modelsFound.some(m => /3\.[678]|5\.5/i.test(m));
+      const hasProTierModels = modelsFound.some(m => /3\.[678]|4\.|hydrogen|neon|argon|carbon|5\.5/i.test(m));
       if (hasProTierModels || modelsFound.length >= 10) {
         const emailMatch = str.match(/[a-zA-Z0-9._%+-]+@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
         const domain = emailMatch ? emailMatch[1].toLowerCase() : "";
@@ -928,7 +1099,8 @@ function getSlotTierInfo(slotData, isActive = false) {
       tierName,
       tierBadge,
       isProOrHigher,
-      models: modelsFound
+      models: modelsFound,
+      serverQuotas
     };
 
     slotTierCache.set(slotKey, result);
@@ -1037,8 +1209,12 @@ function isModelAvailableForSlot(modelObj, tierInfo) {
   // Known Pro/Ultra exclusive indicators
   const isProExclusive = (
     mName.includes("4.") ||
+    mName.includes("hydrogen") ||
+    mName.includes("neon") ||
     mName.includes("argon") ||
     mName.includes("carbon") ||
+    mName.includes("xhigh") ||
+    mName.includes("orchestrator") ||
     mName.includes("3.8") ||
     mName.includes("3.7") ||
     mName.includes("3.6") ||
@@ -1108,7 +1284,7 @@ function getActiveModel() {
   const detected = detectActiveModel(null);
   if (detected) return detected;
   const metadata = loadMetadata();
-  return metadata.currentModel || "Gemini 3.8 Flash (High)";
+  return metadata.currentModel || "Gemini 4 Hydrogen (Medium)";
 }
 
 function setActiveModel(modelName) {
@@ -1486,33 +1662,11 @@ class AutoUsageTracker {
               const usedNonGemini = /used_non_gemini_model\s+true/i.test(decoded);
               const mMatch = decoded.match(/(gemini-[a-z0-9\.\-]+|claude-[a-z0-9\.\-]+|gpt-[a-z0-9\.\-]+)/i);
 
-              let friendly = "Gemini 3.8 Flash (High)";
-              if (mMatch) {
-                const rawModel = mMatch[0].toLowerCase();
-                if (rawModel.includes("gemini-3.8-flash")) {
-                  if (rawModel.includes("medium")) {
-                    friendly = "Gemini 3.8 Flash (Medium)";
-                  } else if (rawModel.includes("low")) {
-                    friendly = "Gemini 3.8 Flash (Low)";
-                  } else {
-                    friendly = "Gemini 3.8 Flash (High)";
-                  }
-                }
-                else if (rawModel.includes("gemini-4-carbon") || rawModel.includes("carbon")) friendly = "Gemini 4 Carbon";
-                else if (rawModel.includes("gemini-4-argon") || rawModel.includes("argon")) {
-                  if (rawModel.includes("high")) friendly = "Gemini 4 Argon (High)";
-                  else if (rawModel.includes("low")) friendly = "Gemini 4 Argon (Low)";
-                  else if (rawModel.includes("medium")) friendly = "Gemini 4 Argon (Medium)";
-                  else friendly = "Gemini 4 Argon";
-                }
-                else if (rawModel.includes("gemini-3.7-flash")) friendly = "Gemini 3.7 Flash (High)";
-                else if (rawModel.includes("gemini-3.6-flash")) friendly = "Gemini 3.6 Flash (High)";
-                else if (rawModel.includes("gemini-3.5-flash")) friendly = "Gemini 3.5 Flash (High)";
-                else if (rawModel.includes("gemini-3.1-pro")) friendly = "Gemini 3.1 Pro (High)";
-                else if (rawModel.includes("claude-sonnet")) friendly = "Claude Sonnet 4.6 (Thinking)";
-                else if (rawModel.includes("claude-opus")) friendly = "Claude Opus 4.6 (Thinking)";
-                else if (rawModel.includes("gpt-oss")) friendly = "GPT-OSS 120B (Medium)";
+              let friendly = mapRawModelIdToFriendly(decoded, null);
+              if (!friendly && mMatch) {
+                friendly = mapRawModelIdToFriendly(mMatch[0], "Gemini 4 Hydrogen (Medium)");
               }
+              if (!friendly) friendly = "Gemini 4 Hydrogen (Medium)";
 
               if (usedClaude || usedNonGemini || friendly.toLowerCase().includes("claude") || friendly.toLowerCase().includes("gpt")) {
                 modelStr = "claude_gpt";
@@ -1647,11 +1801,31 @@ class AutoUsageTracker {
         });
       }
     } else {
-      // Normal activity auto-update
-      const newGemini5h = Math.max(5, 100 - gemini5hUsedPercent);
-      const newGeminiWk = Math.max(5, 100 - geminiWeeklyUsedPercent);
-      const newClaude5h = Math.max(5, 100 - claude5hUsedPercent);
-      const newClaudeWk = Math.max(5, 100 - claudeWeeklyUsedPercent);
+      // Normal activity auto-update (combine local turn volume with server-synced remainingFraction if available)
+      let newGemini5h = Math.max(5, 100 - gemini5hUsedPercent);
+      let newGeminiWk = Math.max(5, 100 - geminiWeeklyUsedPercent);
+      let newClaude5h = Math.max(5, 100 - claude5hUsedPercent);
+      let newClaudeWk = Math.max(5, 100 - claudeWeeklyUsedPercent);
+
+      if (activeTierInfo && activeTierInfo.serverQuotas && Object.keys(activeTierInfo.serverQuotas).length > 0) {
+        const gemFractions = [];
+        const cgFractions = [];
+        for (const [mLabel, pct] of Object.entries(activeTierInfo.serverQuotas)) {
+          if (mLabel.toLowerCase().includes("gemini")) gemFractions.push(pct);
+          else cgFractions.push(pct);
+        }
+        if (gemFractions.length > 0) {
+          const minGem = Math.min(...gemFractions);
+          newGemini5h = Math.min(newGemini5h, minGem);
+          newGeminiWk = Math.min(newGeminiWk, minGem);
+        }
+        if (cgFractions.length > 0) {
+          const minCg = Math.min(...cgFractions);
+          newClaude5h = Math.min(newClaude5h, minCg);
+          newClaudeWk = Math.min(newClaudeWk, minCg);
+        }
+        activeSlot.serverQuotas = activeTierInfo.serverQuotas;
+      }
 
       if (
         activeSlot.pools.gemini.fiveHourRemaining !== newGemini5h ||
@@ -1821,7 +1995,9 @@ class AntigravityModelTreeItem extends vscode.TreeItem {
     const isCurrentModel = isActive && (
       modelObj.name.toLowerCase() === activeModel.toLowerCase() ||
       activeModel.toLowerCase() === modelObj.shortName.toLowerCase() ||
+      (modelObj.name.includes("(Medium)") && activeModel.toLowerCase() === "gemini 4 hydrogen") ||
       (modelObj.name.includes("(High)") && (
+        activeModel.toLowerCase() === "gemini 4 neon" ||
         activeModel.toLowerCase() === "gemini 3.8 flash" ||
         activeModel.toLowerCase() === "gemini 3.8" ||
         activeModel.toLowerCase() === "gemini 4 argon" ||
@@ -1840,7 +2016,10 @@ class AntigravityModelTreeItem extends vscode.TreeItem {
     this.availability = availability;
 
     const usageInfo = slotData && slotData.usage ? (slotData.usage[modelObj.name] || slotData.usage[modelObj.shortName]) : null;
-    const reqText = usageInfo && usageInfo.used ? ` • ${usageInfo.used} req` : "";
+    const serverQuotas = (tierInfo && tierInfo.serverQuotas) || (slotData && slotData.serverQuotas) || {};
+    const serverPct = serverQuotas[modelObj.name] !== undefined ? serverQuotas[modelObj.name] : serverQuotas[modelObj.shortName];
+    const quotaTag = serverPct !== undefined ? ` • ${serverPct}% rem` : "";
+    const reqText = `${usageInfo && usageInfo.used ? ` • ${usageInfo.used} req` : ""}${quotaTag}`;
 
     if (availability.isUnavailable) {
       this.contextValue = "unavailableModelItem";
@@ -2279,10 +2458,18 @@ function activate(context) {
         const tierInfo = getSlotTierInfo(slot, isActive);
         
         breakdownLines.push(`👤 Slot ${slot.slot}: ${slot.name}${isActive ? " (Active Session)" : ""} [Plan: ${tierInfo.tierName}]`);
-        breakdownLines.push(`Plan Status: ${tierInfo.isProOrHigher ? "✅ Pro/Ultra Tier - All models unlocked" : "🔒 Free Tier - Gemini 3.8/3.7/3.6 require Pro subscription"}`);
+        breakdownLines.push(`Plan Status: ${tierInfo.isProOrHigher ? "✅ Pro/Ultra Tier - All models unlocked" : "🔒 Free Tier - Gemini 4 & 3.8/3.7/3.6 require Pro subscription"}`);
         breakdownLines.push(`Overall Quota: ${renderProgressBar(poolData.overallUsedPercent, 12)} ${poolData.overallUsedPercent}% Used (${poolData.overallPendingPercent}% Remaining)`);
         if (poolData.isRateLimited) {
           breakdownLines.push(`⚠️ STATUS: RATE LIMITED (429 Resource Exhausted)`);
+        }
+        const serverQuotas = (tierInfo && tierInfo.serverQuotas) || slot.serverQuotas || {};
+        if (Object.keys(serverQuotas).length > 0) {
+          const gemServer = Object.entries(serverQuotas).filter(([k]) => k.toLowerCase().includes("gemini"));
+          const cgServer = Object.entries(serverQuotas).filter(([k]) => !k.toLowerCase().includes("gemini"));
+          const gemPct = gemServer.length ? `${Math.min(...gemServer.map(([, v]) => v))}%` : "N/A";
+          const cgPct = cgServer.length ? `${Math.min(...cgServer.map(([, v]) => v))}%` : "N/A";
+          breakdownLines.push(`Server-Synced Remaining: Gemini ${gemPct} • Claude & GPT ${cgPct}`);
         }
         breakdownLines.push("");
 
@@ -2395,7 +2582,7 @@ function activate(context) {
           `• Selected Slot: Slot ${slotData ? slotData.slot : activeSlotNum} (${slotData && slotData.name ? slotData.name : "Active Session"})\n` +
           `• Current Plan: ${tierInfo.tierName} (${tierInfo.tierBadge})\n\n` +
           `Free tier accounts only include Gemini 3.5 Flash, Gemini 3.1 Pro, and Claude 4.6 Thinking.\n` +
-          `Gemini 4 models (Argon, Carbon) and Gemini 3.8/3.7/3.6 Flash require a Google AI Pro, Ultra, or Third-Party Paid subscription.`;
+          `Gemini 4 models (Hydrogen, Neon, Argon, Carbon) and Gemini 3.8/3.7/3.6 Flash require a Google AI Pro, Ultra, or Third-Party Paid subscription.`;
 
         const options = [];
         for (const ps of proSlots) {
@@ -2600,7 +2787,9 @@ function activate(context) {
         const isUnavailable = avail.isUnavailable;
         const isCurrent = m.name.toLowerCase() === current.toLowerCase() ||
           current.toLowerCase() === m.shortName.toLowerCase() ||
+          (m.name.includes("(Medium)") && current.toLowerCase() === "gemini 4 hydrogen") ||
           (m.name.includes("(High)") && (
+            current.toLowerCase() === "gemini 4 neon" ||
             current.toLowerCase() === "gemini 3.8 flash" ||
             current.toLowerCase() === "gemini 3.8" ||
             current.toLowerCase() === "gemini 4 argon" ||

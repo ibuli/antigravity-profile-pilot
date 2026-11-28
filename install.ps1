@@ -1,8 +1,8 @@
-# Profile Pilot for Antigravity Installer for Windows (PowerShell)
+﻿# Profile Pilot for Antigravity Installer for Windows (PowerShell)
 $ErrorActionPreference = "Stop"
 
 $PluginDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$TargetVersion = "3.3.7"
+$TargetVersion = "3.4.0"
 $TargetName = "antigravity-profile-pilot-$TargetVersion"
 $VsixFile = Join-Path $PluginDir "antigravity-profile-pilot-$TargetVersion.vsix"
 

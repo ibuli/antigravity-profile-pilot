@@ -27,16 +27,18 @@ A smart, native, zero-dependency multi-account profile pilot and quota manager f
     - Clicking a locked model offers 1-click switching to an alternate paid account or marking the current slot as Third-Party Paid.
 - **Dynamic AI Model Catalog & Auto-Detection**:
   - Automatically discovers and tracks new models directly from Antigravity's unified state sync and language server binary without requiring explicit extension updates!
-  - Preloaded with the latest Antigravity AI Model Suite:
+  - Preloaded with the latest Antigravity v2.36.0 AI Model Suite:
+    - `Gemini 4 Hydrogen (Orchestrator / XHigh / High / Medium / Low)` (Daily Driver & Multi-Agent Orchestrator)
+    - `Gemini 4 Neon (XHigh / High / Medium / Low)` (Analytical Reasoning & Production Coding)
     - `Gemini 4 Argon (High / Medium / Low)` (Frontier Reasoning & Multi-Step Coding)
-    - `Gemini 4 Carbon` (Cybersecurity & Long-Horizon Engineering - Preview)
-    - `Gemini 3.8 Flash (High / Medium / Low)` (Fast & Deep Reasoning)
+    - `Gemini 4 Carbon (High / Medium / Low)` (Cybersecurity & Long-Horizon Engineering - Preview)
+    - `Gemini 3.8 Flash (High / Medium / Low)` (Legacy; Nov 30, 2026 deprecation cutoff)
     - `Gemini 3.7 Flash (High / Medium / Low)` (Fast)
     - `Gemini 3.6 Flash (High / Medium / Low)` (Fast)
     - `Gemini 3.5 Flash (High / Medium / Low)` (Fast)
     - `Gemini 3.1 Pro (High / Low)` (Standard) & `Gemini 3.1 Flash Lite`
-    - `Claude Sonnet 4.6 (Thinking)` & `Claude Opus 4.6 (Thinking)` (Deep Reasoning)
     - `Claude Sonnet 5.5` & `Claude Opus 5.5`
+    - `Claude Sonnet 4.6 (Thinking)` & `Claude Opus 4.6 (Thinking)` (Deep Reasoning)
     - `GPT-OSS 120B (Medium)` (Open Weights)
   - Auto-detects the currently active model from Antigravity's runtime state.
 - **Real-Time Auto-Updating Usage & Quotas**:
